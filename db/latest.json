@@ -1,0 +1,9 @@
+{
+  "version": "2026-09-18.0021",
+  "schema": 1,
+  "url": "https://github.com/khs412khs-wq/kimyaksa-otc-release/releases/download/db-2026-09-18.0021/drugs_otc.db.gz",
+  "sha256": "c5c53c06d632db1d94309deedec6f3620b030a101dd8c170300866d4a940f8c1",
+  "bytes": 21258240,
+  "drugCount": 8326,
+  "publishedAt": "2026-11-30T16:20:26"
+}
