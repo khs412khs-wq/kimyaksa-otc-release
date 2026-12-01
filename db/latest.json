@@ -1,9 +1,9 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "name": "kimyaksa-otc db",
-  "url": "https://github.com/khs412khs-wq/kimyaksa-otc-release/releases/download/db-v1.5/kimyaksa-otc-db-1.5.db.gz",
-  "sha256": "07cbe3e390f7a7001c00a68a8264507c4ccfb439004bdaf4cb7914fc3186487a",
-  "bytes": 21532672,
+  "url": "https://github.com/khs412khs-wq/kimyaksa-otc-release/releases/download/db-v1.6/kimyaksa-otc-db-1.6.db.gz",
+  "sha256": "d41c6f1406a908223c7868542d6ad65d0dc268b19e49374d4e65f646f2288b3e",
+  "bytes": 21528576,
   "drugCount": 8638,
-  "publishedAt": "2026-12-01T18:44:47"
+  "publishedAt": "2026-12-01T19:11:06"
 }
