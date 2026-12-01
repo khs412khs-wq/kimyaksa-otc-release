@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김약사-OTC 개인정보처리방침</title>
+<meta name="description" content="일반약 바코드를 찍으면 복약지도 라벨이 나오는 약국 카운터용 프로그램. 인터넷 없이 동작합니다.">
+<meta property="og:title" content="김약사-OTC">
+<meta property="og:description" content="일반약 바코드를 찍으면 복약지도 라벨이 나옵니다. 약국 카운터 PC 용, 무료.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B6B54'/%3E%3Cg fill='%23fff'%3E%3Crect x='14' y='18' width='3' height='28'/%3E%3Crect x='19' y='18' width='2' height='28'/%3E%3Crect x='23' y='18' width='4' height='28'/%3E%3Crect x='29' y='18' width='2' height='28'/%3E%3Crect x='33' y='18' width='3' height='28'/%3E%3Crect x='38' y='18' width='2' height='28'/%3E%3Crect x='42' y='18' width='4' height='28'/%3E%3Crect x='48' y='18' width='2' height='28'/%3E%3C/g%3E%3Crect x='10' y='30' width='44' height='4' rx='2' fill='%23B5400F'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --green:#1B6B54; --green-dark:#145041; --orange:#B5400F;
+    --ink:#1d2a26; --muted:#5e6b66; --line:#dfe6e2; --bg:#f6f8f7; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.55}
+  main{max-width:520px;margin:0 auto;padding:40px 20px 56px}
+  .mark{width:72px;height:72px;display:block;margin:0 auto 18px}
+  h1{font-size:30px;margin:0;text-align:center;letter-spacing:-.02em}
+  .tag{margin:6px 0 0;text-align:center;color:var(--muted);font-size:15px}
+  .lead{margin:26px 0 0;font-size:17px;text-align:center}
+  .lead b{color:var(--green)}
+  .cta{margin:30px 0 0}
+  .btn[hidden]{display:none}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    min-height:60px;padding:14px 20px;border-radius:16px;border:0;cursor:pointer;
+    background:var(--green);color:#fff;font-size:19px;font-weight:700;text-decoration:none;
+    box-shadow:0 6px 18px rgba(27,107,84,.25)}
+  .btn:hover{background:var(--green-dark)}
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:22px;height:22px;flex:none}
+  .btn.secondary{background:#fff;color:var(--green);border:2px solid var(--green);box-shadow:none}
+  .btn.secondary:hover{background:#eef5f2}
+  .btn.kakao{background:#FEE500;color:#3C1E1E;box-shadow:0 6px 18px rgba(254,229,0,.35)}
+  .btn.kakao:hover{background:#f5dd00}
+  .btn + .btn{margin-top:10px}
+  .share-hint{margin:8px 0 14px}
+  .share-hint[hidden]{display:none}
+  .sub{margin:10px 0 0;text-align:center;color:var(--muted);font-size:13.5px}
+  .sub code{font-family:inherit;background:#eef1f0;padding:1px 6px;border-radius:6px}
+  .phone-note{display:none;margin:0 0 14px;padding:14px 16px;border-radius:14px;
+    background:#fff6ee;border:1px solid #f1d6c3;color:#6b3a1e;font-size:15px}
+  .phone-note b{color:var(--orange)}
+  body.phone .phone-note{display:block}
+  body.phone .btn.primary{display:none}
+  .card{margin:36px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .card h2{font-size:16px;margin:0 0 12px;color:var(--green)}
+  ol{margin:0;padding-left:22px}
+  ol li{margin:8px 0}
+  ol li b{color:var(--ink)}
+  .warn{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff6ee;border:1px solid #f1d6c3;font-size:14.5px;color:#6b3a1e}
+  .warn b{color:var(--orange)}
+  ul.req{margin:0;padding-left:22px}
+  ul.req li{margin:6px 0}
+  footer{margin:40px 0 0;text-align:center;color:var(--muted);font-size:13px}
+  footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  footer .sep{margin:0 8px;opacity:.5}
+  .copied{display:none;margin:10px 0 0;text-align:center;color:var(--green);font-weight:600;font-size:14px}
+</style>
+<style>
+  .doc h1{font-size:24px;text-align:left}
+  .doc .tag{text-align:left}
+  .doc h2{font-size:17px;margin:30px 0 8px;color:var(--green)}
+  .doc p,.doc li{font-size:15px}
+  .doc ul{margin:0;padding-left:22px}
+  .doc li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;background:#fff}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef5f2;color:var(--green-dark);white-space:nowrap}
+  .back{display:inline-block;margin-bottom:18px;color:var(--green);font-size:14px;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="doc">
+  <a class="back" href="./">← 김약사-OTC</a>
+  <h1>개인정보처리방침</h1>
+  <p class="tag">김약사-OTC · 시행일 2026년 12월 2일</p>
+
+  <p>리파킴(이하 「회사」)은 김약사-OTC(이하 「앱」)를 쓰는 분의 개인정보를 아래와 같이 처리합니다.</p>
+
+  <h2>1. 로그인 없이 쓸 때</h2>
+  <p>약 찾기와 라벨 인쇄는 로그인 없이 쓸 수 있습니다. 이때는 어떤 정보도 회사 서버로 보내지 않습니다. 모든 자료는 쓰는 컴퓨터 안에만 저장됩니다.</p>
+
+  <h2>2. 처리하는 정보와 목적</h2>
+  <table>
+    <tr><th>구분</th><th>항목</th><th>목적</th></tr>
+    <tr><td>[필수] 백업</td><td>카카오 회원번호, 취급품목, 고쳐 쓴 복약지도, 직접 이어 붙인 바코드, 직접 넣은 품목, 약국 이름·전화번호, 기기 이름</td><td>약국 자료를 서버에 보관하고, 다른 컴퓨터에서 같은 카카오 계정으로 되살리기</td></tr>
+    <tr><td>[선택] 김약사(환자용) 약국 정보 제공</td><td>약국 이름·전화번호, 취급품목 목록</td><td>김약사(환자용)에서 「이 약을 취급하는 약국」으로 우리 약국을 보여 주기</td></tr>
+    <tr><td>동의 기록</td><td>동의한 문구의 판, 동의 항목, 동의한 시각, 기기 이름</td><td>언제 무엇에 동의했는지 남기기</td></tr>
+  </table>
+  <p>복약지도, 바코드, 판매 기록은 김약사(환자용)에 올라가지 않습니다. 로그인할 때 보이는 동의 문구 전문은 <a href="https://github.com/khs412khs-wq/kimyaksa-otc-release/blob/main/consent/v3.md">여기</a>에 있습니다.</p>
+
+  <h2>3. 보관 기간</h2>
+  <ul>
+    <li>백업은 날마다 한 벌씩, 최근 14벌까지 두고 오래된 것은 지웁니다.</li>
+    <li>로그아웃해도 서버의 백업은 남습니다. 지우고 싶으면 아래 문의처로 요청해 주세요.</li>
+    <li>동의 기록은 백업을 지운 뒤에도 3년 동안 두었다가 지웁니다. 무엇에 동의했는지 확인할 일이 생길 때를 위한 것입니다.</li>
+  </ul>
+
+  <h2>4. 처리를 맡기는 곳</h2>
+  <table>
+    <tr><th>맡기는 곳</th><th>맡기는 일</th></tr>
+    <tr><td>Google LLC (Firebase)</td><td>로그인 처리, 백업과 동의 기록 저장</td></tr>
+    <tr><td>(주)카카오</td><td>카카오 로그인</td></tr>
+  </table>
+
+  <h2>5. 국외 이전</h2>
+  <p>백업과 동의 기록은 Google 의 미국 서버에 저장됩니다.</p>
+  <ul>
+    <li>받는 곳: Google LLC (미국)</li>
+    <li>옮기는 항목: 2번 표의 [필수] 백업·[선택] 약국 정보·동의 기록 항목</li>
+    <li>옮기는 때와 방법: 로그인해서 백업이 될 때마다 인터넷으로 보냅니다</li>
+    <li>목적과 보관 기간: 2번, 3번과 같습니다</li>
+    <li>거부하려면: 로그인하지 않으면 됩니다. 약 찾기와 라벨 인쇄는 그대로 쓸 수 있고, 백업만 쓸 수 없습니다</li>
+  </ul>
+
+  <h2>6. 동의 철회와 삭제 요청</h2>
+  <p>김약사(환자용) 제공 동의를 철회하거나, 백업과 계정 정보를 지우고 싶으면 아래 메일로 요청해 주세요. 확인한 뒤 지체 없이 처리하고 결과를 알려 드립니다.</p>
+
+  <h2>7. 개인정보 보호책임자와 문의처</h2>
+  <ul>
+    <li>책임자: 김현수 (리파킴 대표)</li>
+    <li>메일: <a href="mailto:lipakimcompany@gmail.com">lipakimcompany@gmail.com</a></li>
+  </ul>
+
+  <h2>8. 바뀔 때</h2>
+  <p>이 방침이 바뀌면 이 페이지에 미리 알립니다.</p>
+
+  <footer><div>리파킴</div></footer>
+</main>
+</body>
+</html>
