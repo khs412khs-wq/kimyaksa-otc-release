@@ -37,7 +37,13 @@
   .btn.secondary:hover{background:#eef5f2}
   .btn.kakao{background:#FEE500;color:#3C1E1E;box-shadow:0 6px 18px rgba(254,229,0,.35)}
   .btn.kakao:hover{background:#f5dd00}
+  .btn.ghost{background:#fff;color:var(--muted);border:1px solid var(--line);box-shadow:none;
+    min-height:52px;font-size:16px;font-weight:600}
+  .btn.ghost:hover{background:#eef1f0;color:var(--ink)}
   .btn + .btn{margin-top:10px}
+  .or{margin:16px 0 10px;text-align:center;color:var(--muted);font-size:13.5px}
+  .or::before,.or::after{content:"";display:inline-block;width:40px;height:1px;
+    background:var(--line);vertical-align:middle;margin:0 10px}
   .share-hint{margin:8px 0 14px}
   .share-hint[hidden]{display:none}
   .sub{margin:10px 0 0;text-align:center;color:var(--muted);font-size:13.5px}
@@ -46,7 +52,7 @@
     background:#fff6ee;border:1px solid #f1d6c3;color:#6b3a1e;font-size:15px}
   .phone-note b{color:var(--orange)}
   body.phone .phone-note{display:block}
-  body.phone .btn.primary{display:none}
+  body.phone .pc-only{display:none}
   .card{margin:36px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
   .card h2{font-size:16px;margin:0 0 12px;color:var(--green)}
   ol{margin:0;padding-left:22px}
@@ -57,6 +63,13 @@
   .warn{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff6ee;border:1px solid #f1d6c3;font-size:14.5px;color:#6b3a1e}
   .warn b{color:var(--orange)}
   .small{color:var(--muted);font-size:13.5px}
+  .fold{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .fold summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--green);
+    list-style:none;display:flex;align-items:center;gap:6px}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::before{content:"▸";font-size:12px}
+  .fold[open] summary::before{content:"▾"}
+  .fold > *:not(summary){margin-top:12px}
   .shot{display:block;width:100%;max-width:340px;margin:10px 0 2px;border-radius:10px;
     border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
   .cap{margin:0 0 4px;color:var(--muted);font-size:13px}
@@ -90,11 +103,20 @@
     <div class="phone-note">
       휴대폰에서는 설치할 수 없습니다. <b>약국 PC 에서 이 페이지를 열어</b> 받아 주세요.
     </div>
-    <a class="btn primary" id="dl"
+    <a class="btn pc-only" id="store" href="https://apps.microsoft.com/detail/9NP5PFJC7D6T">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/></svg>
+      Microsoft Store 에서 받기
+    </a>
+    <p class="sub pc-only">경고창 없이 바로 깔립니다. 새 판도 윈도우가 알아서 올려 줍니다.</p>
+
+    <p class="or pc-only">스토어가 막힌 PC 라면</p>
+    <a class="btn ghost pc-only" id="dl"
        href="https://github.com/khs412khs-wq/kimyaksa-otc-release/releases/latest/download/kimyaksa-otc-setup.exe">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
-      다운로드
+      설치파일 내려받기
     </a>
+    <p class="sub pc-only"><code>kimyaksa-otc-setup.exe</code> · 윈도우 10 이상 · 64비트</p>
+
     <button class="btn kakao" id="share" type="button" hidden>
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.2 4.6 6.6L5.7 21l4-2.5c.7.1 1.5.2 2.3.2 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
       카톡으로 나에게 보내기
@@ -105,13 +127,21 @@
       주소 복사
     </button>
     <p class="copied" id="copied">복사했습니다. PC 브라우저에 붙여 넣으세요.</p>
-    <p class="sub"><code>kimyaksa-otc-setup.exe</code> · 윈도우 10 이상 · 64비트</p>
   </div>
 
   <section class="card">
     <h2>설치</h2>
     <ol>
-      <li>위 <b>다운로드</b> 를 누릅니다.</li>
+      <li>위 <b>Microsoft Store 에서 받기</b> 를 누릅니다.</li>
+      <li>스토어 앱이 열리면 <span class="k">설치</span> 를 누릅니다.</li>
+      <li>끝입니다. 시작 메뉴에 <b>김약사-OTC</b> 가 생깁니다.
+        설치할 곳을 묻지 않고 관리자 권한도 필요 없습니다.</li>
+    </ol>
+
+    <details class="fold">
+    <summary>스토어가 막힌 PC — 설치파일로 받을 때</summary>
+    <ol>
+      <li>위 <b>설치파일 내려받기</b> 를 누릅니다.</li>
       <li><b>「일반적으로 다운로드되지 않습니다」</b> 가 뜹니다. 그 줄의 <span class="k">⋯</span> 를 누릅니다.
         <img class="shot" src="img/down1.png" alt="일반적으로 다운로드되지 않습니다 라는 경고가 뜬 내려받기 줄">
       </li>
@@ -127,9 +157,10 @@
     </ol>
     <div class="warn">
       <b>바이러스가 아닙니다.</b> 받은 사람이 아직 적어서 윈도우가 한 번 묻는 것입니다.
-      프로그램 서명을 사지 않아 뜨는 창이며,
-      <b>마이크로소프트 스토어에 올라가면 이 창이 없어집니다.</b> 지금 심사 중입니다.
+      프로그램 서명을 사지 않아 뜨는 창입니다.
+      <b>스토어에서 받으면 이 창이 아예 뜨지 않습니다.</b> 되는 PC 라면 위쪽 스토어로 받아 주세요.
     </div>
+    </details>
   </section>
 
   <section class="card">
