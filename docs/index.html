@@ -63,13 +63,26 @@
   .warn{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff6ee;border:1px solid #f1d6c3;font-size:14.5px;color:#6b3a1e}
   .warn b{color:var(--orange)}
   .small{color:var(--muted);font-size:13.5px}
-  .fold{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
-  .fold summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--green);
-    list-style:none;display:flex;align-items:center;gap:6px}
+  .fold{margin-top:18px}
+  .fold summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;
+    padding:13px 15px;border:1px solid #d6e5df;border-radius:12px;background:#f1f6f4;
+    font-size:15px;font-weight:600;color:var(--green)}
   .fold summary::-webkit-details-marker{display:none}
-  .fold summary::before{content:"▸";font-size:12px}
-  .fold[open] summary::before{content:"▾"}
-  .fold > *:not(summary){margin-top:12px}
+  .fold summary::marker{content:""}
+  .fold summary:hover{background:#e7f0ec;border-color:#bfd8ce}
+  .fold summary .lbl{flex:1 1 auto}
+  .fold summary .hint{flex:none;font-weight:500;font-size:13px;color:var(--muted)}
+  .fold summary .hint::after{content:"눌러서 보기"}
+  .fold[open] summary .hint::after{content:"접기"}
+  .fold summary .chev{flex:none;width:18px;height:18px;color:var(--muted);
+    transition:transform .15s ease}
+  .fold[open] summary .chev{transform:rotate(180deg)}
+  .fold[open] summary{border-radius:12px 12px 0 0;border-bottom-color:transparent;background:#e7f0ec}
+  .fold[open] .foldbody{border:1px solid #d6e5df;border-top:0;border-radius:0 0 12px 12px;
+    padding:16px 16px 18px}
+  .fold .foldbody > *:first-child{margin-top:0}
+  /* 좁은 휴대폰에서는 글자가 밀려 「눌러서 보기」 를 빼고 화살표만 남긴다 */
+  @media (max-width:380px){.fold summary .hint{display:none}}
   .shot{display:block;width:100%;max-width:340px;margin:10px 0 2px;border-radius:10px;
     border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
   .cap{margin:0 0 4px;color:var(--muted);font-size:13px}
@@ -78,6 +91,9 @@
   footer{margin:40px 0 0;text-align:center;color:var(--muted);font-size:13px}
   footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
   footer .sep{margin:0 8px;opacity:.5}
+  footer .copy{margin:16px auto 0;padding-top:14px;max-width:300px;
+    border-top:1px solid var(--line);color:#93a09b;font-size:12.5px;letter-spacing:.01em}
+  footer .copy b{font-weight:600;color:#7d8c86}
   .copied{display:none;margin:10px 0 0;text-align:center;color:var(--green);font-weight:600;font-size:14px}
 </style>
 </head>
@@ -139,7 +155,12 @@
     </ol>
 
     <details class="fold">
-    <summary>스토어가 막힌 PC — 설치파일로 받을 때</summary>
+    <summary>
+      <span class="lbl">스토어가 막힌 PC — 설치파일로 받을 때</span>
+      <span class="hint"></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="foldbody">
     <ol>
       <li>위 <b>설치파일 내려받기</b> 를 누릅니다.</li>
       <li><b>「일반적으로 다운로드되지 않습니다」</b> 가 뜹니다. 그 줄의 <span class="k">⋯</span> 를 누릅니다.
@@ -160,6 +181,7 @@
       프로그램 서명을 사지 않아 뜨는 창입니다.
       <b>스토어에서 받으면 이 창이 아예 뜨지 않습니다.</b> 되는 PC 라면 위쪽 스토어로 받아 주세요.
     </div>
+    </div>
     </details>
   </section>
 
@@ -178,7 +200,7 @@
     <a href="consent-v3.html">로그인 동의 문구</a>
     <span class="sep">·</span>
     <a href="mailto:lipakimcompany@gmail.com">문의</a>
-    <div style="margin-top:10px">리파킴</div>
+    <div class="copy">&copy; 2026 <b>리파킴</b>. All rights reserved.</div>
   </footer>
 </main>
 
