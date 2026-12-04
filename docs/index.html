@@ -194,6 +194,21 @@
     </ul>
   </section>
 
+  <!-- 만든 곳 — 인스타 프로필(링크트리)로 보내는 자리.
+       주소를 넣기 전에는 통째로 숨어 있다. 아래 href 를 진짜 링크트리 주소로
+       바꾸면 그때부터 보인다(죽은 단추가 먼저 올라가는 일을 막는다). -->
+  <section class="card" id="profile" hidden>
+    <h2>만든 곳</h2>
+    <p class="small" style="margin:0 0 14px">약국에서 쓰는 모습과 새 판 소식은 인스타그램에 올립니다.</p>
+    <a class="btn secondary" id="linktree" href="https://linktr.ee/lipakim">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.8 5.6 12 12.8l7.2-7.2"/><path d="M4.2 12.8h15.6"/><path d="M12 12.8V21"/>
+      </svg>
+      링크트리 프로필
+    </a>
+  </section>
+
   <footer>
     <a href="privacy.html">개인정보처리방침</a>
     <span class="sep">·</span>
@@ -205,6 +220,14 @@
 </main>
 
 <script>
+  // 링크트리 주소가 들어가 있을 때만 「만든 곳」 장을 보여 준다.
+  (function(){
+    var a = document.getElementById('linktree');
+    if (a && /^https?:\/\//.test(a.getAttribute('href') || '')) {
+      document.getElementById('profile').hidden = false;
+    }
+  })();
+
   // 휴대폰이면 받기 단추 대신 「주소 복사」 를 보여 준다. 윈도우 설치파일은
   // 휴대폰에서 받아 봐야 쓸 수 없고, 인스타그램 안 브라우저는 exe 를 잘 못 받는다.
   (function(){
